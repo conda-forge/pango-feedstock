@@ -140,6 +140,7 @@ outputs:
         overlinking_behavior: error
     requirements:
       build:
+        - ${{ compiler("c") }}
         - ${{ stdlib("c") }}
       host:
         - ${{ pin_subpackage('libpango', exact=True) }}
