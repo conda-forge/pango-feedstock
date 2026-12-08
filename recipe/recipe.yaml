@@ -159,11 +159,6 @@ outputs:
           - expat
           - libpng
           - zlib
-        by_name:
-          - if: win
-            then:
-              - vc
-              - vc14_runtime
     tests:
       - script:
           # renders through cairo, fontconfig, freetype and harfbuzz
