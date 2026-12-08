@@ -47,6 +47,7 @@ outputs:
         - cairo
         - fribidi
         - glib
+        - libgirepository  # needed for introspection build, but not actually at runtime
         - libharfbuzz-devel
         - fontconfig
         - freetype
@@ -56,6 +57,9 @@ outputs:
         - libpng
         - xorg-xorgproto
         - zlib
+      ignore_run_exports:
+        from_package:
+          - libgirepository
 
   - package:
       name: libpango
