@@ -5,7 +5,7 @@
 
 [workspace]
 name = "pango-feedstock"
-version = "2026.9.23"  # conda-smithy version used to generate this file
+version = "2026.12.2"  # conda-smithy version used to generate this file
 description = "Pixi configuration for conda-forge/pango-feedstock"
 authors = ["@conda-forge/pango"]
 channels = ["conda-forge"]
@@ -29,7 +29,8 @@ description = "Lint the feedstock recipe"
 [feature.build.dependencies]
 conda-build = ">=26.3"
 conda-forge-ci-setup = "4.*"
-rattler-build = "*"
+python = "3.14.*"
+rattler-build = "0.76.*"
 
 [feature.build.tasks.inspect-all]
 cmd = "inspect_artifacts --all-packages"

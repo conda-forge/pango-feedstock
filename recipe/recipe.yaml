@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.58.2"
+  version: "1.58.3"
   version_majmin: ${{ (version | split("."))[:2] | join(".") }}
 
 recipe:
@@ -10,10 +10,10 @@ recipe:
 
 source:
   url: https://download.gnome.org/sources/pango/${{ version_majmin }}/pango-${{ version }}.tar.xz
-  sha256: 342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a
+  sha256: bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac
 
 build:
-  number: 3
+  number: 0
 
 outputs:
   - staging:
@@ -28,7 +28,7 @@ outputs:
         - ${{ compiler('cxx') }}
         - meson
         - ninja
-        - pkg-config
+        - pkgconf
         - gobject-introspection
         # build.sh does a native build to generate the introspection data
         - if: build_platform != target_platform
@@ -47,6 +47,7 @@ outputs:
         - cairo
         - fribidi
         - glib
+        - libgirepository  # needed for introspection build, but not actually at runtime
         - libharfbuzz-devel
         - fontconfig
         - freetype
@@ -56,6 +57,9 @@ outputs:
         - libpng
         - xorg-xorgproto
         - zlib
+      ignore_run_exports:
+        from_package:
+          - libgirepository
 
   - package:
       name: libpango
@@ -148,8 +152,10 @@ outputs:
       run_exports:
         - ${{ pin_subpackage('libpango', upper_bound='x') }}
       ignore_run_exports:
+        # Windows exe's depend on ucrt DLLs, requiring the conditionality here
         from_package:
-          - ${{ compiler('cxx') }}
+          - if: not win
+            then: ${{ compiler('cxx') }}
           - expat
           - libpng
           - zlib
@@ -163,7 +169,7 @@ outputs:
           - pkg-config --print-errors --exact-version "${{ version }}" pango pangocairo pangoft2 pangofc pangoot
         requirements:
           run:
-            - pkg-config
+            - pkgconf
             # .pc files that pango's dependencies require but do not provide
             - expat           # fontconfig.pc
             - xorg-xorgproto  # x11.pc and the other xorg .pc files cairo.pc pulls in
