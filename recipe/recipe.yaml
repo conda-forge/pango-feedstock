@@ -28,7 +28,7 @@ outputs:
         - ${{ compiler('cxx') }}
         - meson
         - ninja
-        - pkg-config
+        - pkgconf
         - gobject-introspection
         # build.sh does a native build to generate the introspection data
         - if: build_platform != target_platform
@@ -163,7 +163,7 @@ outputs:
           - pkg-config --print-errors --exact-version "${{ version }}" pango pangocairo pangoft2 pangofc pangoot
         requirements:
           run:
-            - pkg-config
+            - pkgconf
             # .pc files that pango's dependencies require but do not provide
             - expat           # fontconfig.pc
             - xorg-xorgproto  # x11.pc and the other xorg .pc files cairo.pc pulls in
