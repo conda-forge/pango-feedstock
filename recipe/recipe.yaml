@@ -140,7 +140,6 @@ outputs:
         overlinking_behavior: error
     requirements:
       build:
-        - ${{ compiler("c") }}
         - ${{ stdlib("c") }}
       host:
         - ${{ pin_subpackage('libpango', exact=True) }}
@@ -153,11 +152,18 @@ outputs:
       run_exports:
         - ${{ pin_subpackage('libpango', upper_bound='x') }}
       ignore_run_exports:
+        # Windows exe's depend on ucrt DLLs, requiring the conditionality here
         from_package:
-          - ${{ compiler('cxx') }}
+          - if: not win
+            then: ${{ compiler('cxx') }}
           - expat
           - libpng
           - zlib
+        by_name:
+          - if: win
+            then:
+              - vc
+              - vc14_runtime
     tests:
       - script:
           # renders through cairo, fontconfig, freetype and harfbuzz
