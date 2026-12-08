@@ -30,7 +30,7 @@ description = "Lint the feedstock recipe"
 conda-build = ">=26.3"
 conda-forge-ci-setup = "4.*"
 python = "3.14.*"
-rattler-build = "*"
+rattler-build = "0.76.*"
 
 [feature.build.tasks.inspect-all]
 cmd = "inspect_artifacts --all-packages"
