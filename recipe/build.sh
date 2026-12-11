@@ -9,6 +9,9 @@ if [[ "$target_platform" = osx-* ]] ; then
     # "ERROR: can't resolve libraries to shared libraries: ...".
     export LDFLAGS="$(echo $LDFLAGS |sed -e "s/-Wl,-dead_strip_dylibs//g")"
     export LDFLAGS_LD="$(echo $LDFLAGS_LD |sed -e "s/-dead_strip_dylibs//g")"
+
+    # Work around stricter compiler
+    export CFLAGS="$CFLAGS -Wno-error=incompatible-pointer-types"
 fi
 
 # get meson to find pkg-config when cross compiling
