@@ -13,7 +13,7 @@ source:
   sha256: bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - staging:
@@ -101,6 +101,32 @@ outputs:
         requirements:
           run:
             - pygobject
+      - if: win and arm64
+        then:
+          script:
+            interpreter: python
+            content: |
+              import cairo
+              import gi
+              gi.require_version("PangoCairo", "1.0")
+              from gi.repository import PangoCairo
+
+              surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 256, 64)
+              context = cairo.Context(surface)
+              layout = PangoCairo.create_layout(context)
+              layout.set_text("ARM64 office café", -1)
+              assert min(layout.get_pixel_size()) > 0
+              assert layout.get_unknown_glyphs_count() == 0
+              context.set_source_rgb(0, 0.5, 0)
+              PangoCairo.show_layout(context, layout)
+              surface.flush()
+              pixels = surface.get_data().cast("I")
+              assert 10 < sum(bool(p >> 24) for p in pixels) < len(pixels)
+              assert all(p & 0x00FF00FF == 0 for p in pixels)
+          requirements:
+            run:
+              - pygobject
+              - pycairo
       - package_contents:
           strict: true
           files:
