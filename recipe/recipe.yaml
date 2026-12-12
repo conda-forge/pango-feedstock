@@ -92,6 +92,7 @@ outputs:
       - script:
           interpreter: python
           content: |
+            import cairo
             import gi
             gi.require_version("PangoCairo", "1.0")
             from gi.repository import PangoCairo
